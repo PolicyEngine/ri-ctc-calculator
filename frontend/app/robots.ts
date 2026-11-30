@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: 'https://ri-ctc-calculator.policyengine.org/sitemap.xml',
+    sitemap: 'https://policyengine.org/us/rhode-island-ctc-calculator/sitemap.xml',
   };
 }

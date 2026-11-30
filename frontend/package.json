@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "node --test next.config.test.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
