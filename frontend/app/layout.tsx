@@ -9,7 +9,7 @@ import Providers from '@/components/Providers';
 const GA_ID = 'G-2YHG89FY0N';
 const TOOL_NAME = 'ri-ctc-calculator';
 
-const SITE_URL = 'https://ri-ctc-calculator.policyengine.org';
+const SITE_URL = 'https://policyengine.org/us/rhode-island-ctc-calculator';
 const TITLE = 'Rhode Island Child Tax Credit Calculator | PolicyEngine';
 const DESCRIPTION =
   'Calculate the impact of Rhode Island\'s Child Tax Credit on your household and the state. Design a RI child tax credit, see your household benefit, and explore statewide fiscal impact.';
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   metadataBase: new URL(SITE_URL),
   alternates: {
-    canonical: '/',
+    canonical: SITE_URL,
   },
   openGraph: {
     title: TITLE,
