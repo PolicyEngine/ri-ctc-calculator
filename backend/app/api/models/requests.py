@@ -1,6 +1,6 @@
 """Request models for API validation."""
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Optional, List, Dict
 
 
@@ -16,6 +16,8 @@ def empty_filing_status_values() -> Dict[str, float]:
 
 class ReformParams(BaseModel):
     """Reform parameter configuration."""
+
+    model_config = ConfigDict(allow_inf_nan=False)
 
     # CTC parameters
     ctc_amount: float = Field(1000, ge=0, le=10000, description="CTC amount per eligible child")

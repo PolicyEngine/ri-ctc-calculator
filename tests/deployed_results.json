@@ -1,0 +1,95 @@
+[
+  {
+    "request": {
+      "age_head": 35,
+      "age_spouse": null,
+      "dependent_ages": [
+        4
+      ],
+      "income": 30000,
+      "year": 2027,
+      "reform_params": {
+        "ctc_amount": 1000,
+        "ctc_age_limit": 18,
+        "ctc_refundability_cap": 1000
+      }
+    },
+    "response": {
+      "baseline": 34835.69921875,
+      "reform": 35835.69921875,
+      "difference": 1000.0,
+      "ctc_component": 1000.0,
+      "exemption_tax_benefit": 0.0
+    }
+  },
+  {
+    "request": {
+      "age_head": 40,
+      "age_spouse": 38,
+      "dependent_ages": [
+        2,
+        9,
+        15
+      ],
+      "income": 85000,
+      "year": 2027,
+      "reform_params": {
+        "ctc_amount": 500,
+        "ctc_age_limit": 17,
+        "ctc_refundability_cap": 500,
+        "ctc_young_child_boost_amount": 250
+      }
+    },
+    "response": {
+      "baseline": 47285.9453125,
+      "reform": 49035.9453125,
+      "difference": 1750.0,
+      "ctc_component": 1750.0,
+      "exemption_tax_benefit": 0.0
+    }
+  },
+  {
+    "request": {
+      "age_head": 50,
+      "age_spouse": null,
+      "dependent_ages": [
+        16
+      ],
+      "income": 140000,
+      "year": 2026,
+      "reform_params": {
+        "ctc_amount": 1000,
+        "enable_exemption_reform": true,
+        "exemption_amount": 5200,
+        "exemption_age_threshold": 18
+      }
+    },
+    "response": {
+      "baseline": -4839.6953125,
+      "reform": -3839.6953125,
+      "difference": 1000.0,
+      "ctc_component": 1000.0,
+      "exemption_tax_benefit": 0.0
+    }
+  },
+  {
+    "request": {
+      "age_head": 29,
+      "age_spouse": null,
+      "dependent_ages": [],
+      "income": 20000,
+      "year": 2027,
+      "reform_params": {
+        "ctc_amount": 1000,
+        "ctc_refundability_cap": 1000
+      }
+    },
+    "response": {
+      "baseline": 3185.2958984375,
+      "reform": 3185.2958984375,
+      "difference": 0.0,
+      "ctc_component": 0.0,
+      "exemption_tax_benefit": 0.0
+    }
+  }
+]

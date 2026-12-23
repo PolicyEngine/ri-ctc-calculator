@@ -22,6 +22,7 @@ try:
     # Import calculation functions from package
     from ri_ctc_calc.calculations.ctc import calculate_ri_ctc
     from ri_ctc_calc.calculations.household import build_household_situation
+    from ri_ctc_calc.calculations.number_inputs import read_number_inputs
     from ri_ctc_calc.calculations.reforms import (
         create_ri_ctc_reform,
         create_custom_reform,
@@ -747,6 +748,10 @@ def create_chart(
     )
 
     try:
+        base_household = read_number_inputs(
+            base_household, Simulation.default_tax_benefit_system_instance
+        )
+
         # Create reform with custom parameters
         reform = create_custom_reform(**reform_params)
 

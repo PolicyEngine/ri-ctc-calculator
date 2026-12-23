@@ -8,6 +8,7 @@ on:
       - 'backend/**'
       - 'ri_ctc_calc/**'
       - 'scripts/modal_serve.py'
+      - 'scripts/modal_serve_requirements.txt'
       - '.github/workflows/deploy-modal.yml'
   workflow_dispatch:
 

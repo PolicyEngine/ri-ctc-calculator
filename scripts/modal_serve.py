@@ -30,21 +30,16 @@ import modal
 # -----------------------------------------------------------------------------
 # Image
 # -----------------------------------------------------------------------------
-# Mirror of ``requirements.txt`` plus the package layout under ``backend/``
-# and ``ri_ctc_calc/``. We pin ``policyengine-us`` so live calculations use
-# the #8639 model behavior and stay ahead of RI CTC entering baseline.
+# The versions in ``modal_serve_requirements.txt`` plus the package layout
+# under ``backend/`` and ``ri_ctc_calc/``. We pin ``policyengine-us`` so live
+# calculations use the #8639 model behavior and stay ahead of RI CTC entering
+# baseline.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 image = (
     modal.Image.debian_slim(python_version="3.11")
-    .pip_install(
-        "policyengine-us==1.729.5",
-        "fastapi>=0.110.0",
-        "uvicorn>=0.27.0",
-        "pydantic>=2.0",
-        "pydantic-settings>=2.0",
-        "numpy>=1.24.0",
-        "pandas>=2.0.0",
+    .pip_install_from_requirements(
+        str(Path(__file__).with_name("modal_serve_requirements.txt"))
     )
     .add_local_dir(str(PROJECT_ROOT / "backend"), remote_path="/app/backend")
     .add_local_dir(str(PROJECT_ROOT / "ri_ctc_calc"), remote_path="/app/ri_ctc_calc")

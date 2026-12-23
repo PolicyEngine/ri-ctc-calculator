@@ -9,6 +9,7 @@ from policyengine_us import Simulation
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 
 from ri_ctc_calc.calculations.household import build_household_situation
+from ri_ctc_calc.calculations.number_inputs import read_number_inputs
 from ri_ctc_calc.calculations.reforms import create_custom_reform
 from ri_ctc_calc.calculations.microsimulation import (
     calculate_aggregate_impact,
@@ -50,6 +51,9 @@ async def calculate_household_benefit_quick(
 
     # Set AGI on the tax unit level
     household["tax_units"]["your tax unit"]["adjusted_gross_income"] = {str(year): income}
+    household = read_number_inputs(
+        household, Simulation.default_tax_benefit_system_instance
+    )
 
     # Create reform with year parameter
     reform = create_custom_reform(**reform_params, year=year)
@@ -125,6 +129,9 @@ async def calculate_household_impact(
         dependent_ages=dependent_ages,
         year=year,
         with_axes=True,
+    )
+    base_household = read_number_inputs(
+        base_household, Simulation.default_tax_benefit_system_instance
     )
 
     # Create reform with custom parameters and year
