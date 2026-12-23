@@ -1,0 +1,20 @@
+name: API tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  api:
+    name: API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      # What scripts/modal_serve.py installs, plus plotly for app.py and the test tools.
+      - run: pip install "policyengine-us==1.729.5" "fastapi>=0.110.0" "uvicorn>=0.27.0" "pydantic>=2.0" "pydantic-settings>=2.0" "numpy>=1.24.0" "pandas>=2.0.0" plotly httpx pytest
+      - run: python -m pytest tests

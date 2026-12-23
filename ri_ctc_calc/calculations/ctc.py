@@ -4,6 +4,10 @@ import copy
 from policyengine_us import Simulation
 
 from ri_ctc_calc.calculations.household import build_household_situation
+from ri_ctc_calc.calculations.number_inputs import (
+    NumberInputError,
+    read_number_inputs,
+)
 from ri_ctc_calc.calculations.reforms import create_ri_ctc_reform
 
 
@@ -41,6 +45,9 @@ def calculate_ri_ctc(
 
         # Set AGI at tax unit level (no need to split for married couples)
         sit["tax_units"]["your tax unit"]["adjusted_gross_income"] = {2026: income}
+        sit = read_number_inputs(
+            sit, Simulation.default_tax_benefit_system_instance
+        )
 
         # Create reform if requested
         reform = create_ri_ctc_reform() if use_reform else None
@@ -63,5 +70,7 @@ def calculate_ri_ctc(
 
         return float(max(0, ri_ctc)), float(household_tax), float(agi)
 
+    except NumberInputError:
+        raise
     except Exception as e:
         raise Exception(f"RI CTC calculation error: {str(e)}") from e

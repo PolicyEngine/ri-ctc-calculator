@@ -6,6 +6,7 @@ import logging
 from app.api.models.requests import HouseholdRequest
 from app.api.models.responses import HouseholdImpactResponse, BenefitAtIncome
 from app.services.calculator import calculate_household_impact, calculate_household_benefit_quick
+from ri_ctc_calc.calculations.number_inputs import NumberInputError
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -43,6 +44,9 @@ async def household_impact(request: HouseholdRequest):
 
         logger.info("✓ Household impact calculated successfully")
         return result
+
+    except NumberInputError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
     except Exception as e:
         logger.error(f"Error calculating household impact: {e}", exc_info=True)
@@ -82,6 +86,9 @@ async def household_benefit_quick(request: HouseholdRequest):
 
         logger.info("✓ Quick benefit calculated successfully")
         return result
+
+    except NumberInputError as e:
+        raise HTTPException(status_code=400, detail=str(e)) from e
 
     except Exception as e:
         logger.error(f"Error calculating quick benefit: {e}", exc_info=True)

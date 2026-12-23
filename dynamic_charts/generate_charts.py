@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from policyengine_us import Simulation
 from ri_ctc_calc.calculations.household import build_household_situation
+from ri_ctc_calc.calculations.number_inputs import read_number_inputs
 from ri_ctc_calc.calculations.reforms import create_custom_reform
 from ri_ctc_calc.calculations.microsimulation import calculate_aggregate_impact
 
@@ -82,6 +83,9 @@ def generate_household_impact_chart():
         **PRESET_HOUSEHOLD,
         year=YEAR,
         with_axes=True,
+    )
+    household = read_number_inputs(
+        household, Simulation.default_tax_benefit_system_instance
     )
 
     # Create reform
