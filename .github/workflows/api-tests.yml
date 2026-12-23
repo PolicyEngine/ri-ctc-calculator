@@ -15,8 +15,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      # What scripts/modal_serve.py installs, plus plotly for app.py and the test tools.
-      # PyPI no longer has policyengine-us 1.729.5, so this installs its release commit, with
-      # the policyengine-core release that was newest when the server was deployed.
-      - run: pip install "policyengine-us @ https://github.com/PolicyEngine/policyengine-us/archive/03b804ddeaeffc98dec9cdd0861c7c80dcbb6f2d.zip" policyengine-core==3.27.1 "fastapi>=0.110.0" "uvicorn>=0.27.0" "pydantic>=2.0" "pydantic-settings>=2.0" "numpy>=1.24.0" "pandas>=2.0.0" plotly httpx pytest
+      - run: pip install -r scripts/modal_serve_requirements.txt
       - run: python -m pytest tests
