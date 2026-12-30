@@ -10,6 +10,7 @@ Usage:
 
 import sys
 from pathlib import Path
+
 import numpy as np
 import plotly.graph_objects as go
 
@@ -17,10 +18,11 @@ import plotly.graph_objects as go
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from policyengine_us import Simulation
+
 from ri_ctc_calc.calculations.household import build_household_situation
+from ri_ctc_calc.calculations.microsimulation import calculate_aggregate_impact
 from ri_ctc_calc.calculations.number_inputs import read_number_inputs
 from ri_ctc_calc.calculations.reforms import create_custom_reform
-from ri_ctc_calc.calculations.microsimulation import calculate_aggregate_impact
 
 # Color scheme matching the calculator
 TEAL = "#319795"
@@ -29,7 +31,9 @@ GRID_COLOR = "#e0e0e0"
 AXIS_COLOR = "#666"
 REFERENCE_LINE_COLOR = "#666"
 WHITE = "#ffffff"
-FONT_FAMILY = "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+FONT_FAMILY = (
+    "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
+)
 
 # Governor's Proposal reform parameters
 GOVERNOR_REFORM_PARAMS = dict(
@@ -179,8 +183,8 @@ def generate_household_impact_chart():
             linecolor=AXIS_COLOR,
             tickcolor=AXIS_COLOR,
             tickfont=dict(color=AXIS_COLOR),
-            dtick=85,
-            range=[0, 340],
+            dtick=250,
+            range=[0, 500],
         ),
         plot_bgcolor=WHITE,
         paper_bgcolor=WHITE,
@@ -238,11 +242,7 @@ def generate_income_range_chart():
             y=avg_benefits,
             marker_color=colors,
             name="Average Impact",
-            hovertemplate=(
-                "%{x}<br>"
-                "Average Impact : %{customdata}"
-                "<extra></extra>"
-            ),
+            hovertemplate="%{x}<br>Average Impact : %{customdata}<extra></extra>",
             customdata=[
                 f"+${v:,.2f}" if v >= 0 else f"-${abs(v):,.2f}"
                 for v in avg_benefits
